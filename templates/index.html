@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ElderCareAI - Your Caring AI Companion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            font-size: 20px;
+            margin: 8px 0 0;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 35px 15px 10px;
+        }
+
+        .welcome h2 {
+            color: #287c75;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 30px 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 60px;
+        }
+
+        .card h2 {
+            color: #287c75;
+            font-size: 26px;
+            margin: 10px 0;
+        }
+
+        .card p {
+            font-size: 19px;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #287c75;
+            color: white;
+            padding: 14px 26px;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 20px;
+        }
+
+        .card a:hover {
+            background: #195b55;
+        }
+
+        footer {
+            background: #287c75;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 17px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px 40px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ElderCareAI</h1>
+        <p>Your Caring AI Companion</p>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to ElderCareAI</h2>
+        <p>Your friendly digital companion for everyday support and care.</p>
+    </section>
+
+    <div class="container">
+
+        <!-- AI Chatbot -->
+        <div class="card">
+            <div class="icon">💬</div>
+            <h2>AI Chatbot</h2>
+            <p>Talk with your AI companion and share your thoughts.</p>
+            <a href="/chat">Start Chatting</a>
+        </div>
+
+        <!-- Voice Assistant -->
+        <div class="card">
+            <div class="icon">🎤</div>
+            <h2>Voice Assistant</h2>
+            <p>Interact with your companion using your voice.</p>
+            <a href="/voice">Open Voice Assistant</a>
+        </div>
+
+        <!-- Medicine Reminder -->
+        <div class="card">
+            <div class="icon">💊</div>
+            <h2>Medicine Reminder</h2>
+            <p>Keep track of your medicine schedule.</p>
+            <a href="/medicine">Open Reminder</a>
+        </div>
+
+        <!-- Daily Activities -->
+        <div class="card">
+            <div class="icon">📅</div>
+            <h2>Daily Activities</h2>
+            <p>Remember your daily activities and routines.</p>
+            <a href="/activities">View Activities</a>
+        </div>
+
+        <!-- Emergency Help -->
+        <div class="card">
+            <div class="icon">🚨</div>
+            <h2>Emergency Help</h2>
+            <p>Find important emergency contact information.</p>
+            <a href="/emergency">Get Help</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ElderCareAI | Your Caring AI Companion</p>
+    </footer>
+
+</body>
+</html>

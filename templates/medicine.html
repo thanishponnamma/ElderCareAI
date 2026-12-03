@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicine Reminder - ElderCareAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 30px;
+            position: relative;
+        }
+
+        .home-link {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: #1d5f5c;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            background: #144846;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #287c75;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #fff8e1;
+            border-left: 6px solid #f9a825;
+            padding: 15px;
+            font-size: 19px;
+            line-height: 1.6;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 6px solid #1976d2;
+            padding: 15px;
+            font-size: 19px;
+            line-height: 1.6;
+            border-radius: 8px;
+        }
+
+        #scriptStatus {
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+            padding: 10px;
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        #errorBox {
+            display: none;
+            background: #ffebee;
+            color: #b71c1c;
+            border: 2px solid #c62828;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        label {
+            display: block;
+            font-size: 21px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 21px;
+            border: 1px solid #aaaaaa;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .main-btn,
+        .alert-btn {
+            border: none;
+            color: white;
+            font-size: 22px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 18px;
+            margin-right: 10px;
+        }
+
+        .main-btn {
+            background: #287c75;
+        }
+
+        .main-btn:hover {
+            background: #195b55;
+        }
+
+        .alert-btn {
+            background: #6a1b9a;
+        }
+
+        .alert-btn:hover {
+            background: #4a1270;
+        }
+
+        #message {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .ok {
+            color: #2e7d32;
+        }
+
+        .bad {
+            color: #c62828;
+        }
+
+        #nextBox {
+            font-size: 23px;
+            font-weight: bold;
+            color: #287c75;
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .reminder {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .reminder.taken {
+            background: #e0e0e0;
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .med-name {
+            font-weight: bold;
+        }
+
+        .med-time {
+            font-size: 20px;
+            margin-top: 4px;
+        }
+
+        .med-note {
+            font-size: 18px;
+            color: #555555;
+            margin-top: 4px;
+        }
+
+        .status {
+            font-size: 18px;
+            margin-top: 6px;
+            font-weight: bold;
+        }
+
+        .status.upcoming {
+            color: #1976d2;
+        }
+
+        .status.taken-text {
+            color: #2e7d32;
+        }
+
+        .status.passed {
+            color: #e65100;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .taken-btn,
+        .delete-btn {
+            border: none;
+            color: white;
+            font-size: 19px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .taken-btn {
+            background: #2e7d32;
+        }
+
+        .taken-btn:hover {
+            background: #1f5a23;
+        }
+
+        .delete-btn {
+            background: #c62828;
+        }
+
+        .delete-btn:hover {
+            background: #9b1f1f;
+        }
+
+        .empty {
+            font-size: 21px;
+            color: #555555;
+        }
+
+        /* Big pop-up shown when it is time for a medicine */
+        #alertOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        #alertBox {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+        }
+
+        #alertBox .big-icon {
+            font-size: 70px;
+        }
+
+        #alertBox h2 {
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        #alertName {
+            font-size: 30px;
+            font-weight: bold;
+            color: #c62828;
+            margin: 10px 0;
+        }
+
+        #alertNote {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .popup-btn {
+            display: block;
+            width: 100%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .popup-taken {
+            background: #2e7d32;
+        }
+
+        .popup-snooze {
+            background: #f57c00;
+        }
+
+        .popup-close {
+            background: #757575;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                font-size: 22px;
+                padding: 75px 10px 15px 10px;
+            }
+
+            .home-link {
+                top: 20px;
+                transform: none;
+                left: 10px;
+            }
+
+            .reminder {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .buttons {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="home-link" href="/">← Home</a>
+        💊 Medicine Reminder
+    </header>
+
+    <!-- Shows if the page code is working -->
+    <div id="scriptStatus">⚠ The page code has not started. Please press Ctrl + F5.</div>
+
+    <!-- Shows the exact error if something goes wrong -->
+    <div id="errorBox"></div>
+
+    <script>
+        // This small script runs first. It shows any error on the page.
+        window.onerror = function (message, source, line) {
+            const box = document.getElementById("errorBox");
+            if (box) {
+                box.style.display = "block";
+                box.textContent = "ERROR: " + message + " (line " + line + ")";
+            }
+            return false;
+        };
+    </script>
+
+    <div class="page">
+
+        <!-- Safety notice -->
+        <div class="card">
+            <div class="notice">
+                <b>Please note:</b> This page only reminds you about the
+                medicines that <b>you</b> type in. It does <b>not</b> give
+                medical advice. Never start, stop or change any medicine
+                without asking your doctor or pharmacist.
+            </div>
+            <div class="info-box">
+                <b>Keep this page open:</b> Reminders ring only while this
+                page is open in your browser. You can use other pages or
+                programs, but please do not close this tab. Click
+                <b>Enable Alerts</b> below once after opening the page.
+            </div>
+            <button type="button" class="alert-btn" onclick="enableAlerts()">🔔 Enable Alerts</button>
+            <div id="alertMessage" style="font-size:20px; margin-top:12px; font-weight:bold;"></div>
+        </div>
+
+        <!-- Add reminder -->
+        <div class="card">
+            <h2>Add a New Reminder</h2>
+
+            <label for="medName">Medicine name</label>
+            <input type="text" id="medName" placeholder="Example: Morning tablet">
+
+            <label for="medTime">Reminder time</label>
+            <input type="time" id="medTime">
+
+            <label for="medNote">Note (optional)</label>
+            <input type="text" id="medNote" placeholder="Example: After breakfast">
+
+            <button type="button" class="main-btn" onclick="addReminder()">➕ Add Reminder</button>
+
+            <div id="message"></div>
+        </div>
+
+        <!-- Reminder list -->
+        <div class="card">
+            <h2>My Medicine Reminders</h2>
+            <div id="nextBox"></div>
+            <div id="reminderList"></div>
+        </div>
+
+    </div>
+
+    <!-- Pop-up when it is time -->
+    <div id="alertOverlay">
+        <div id="alertBox">
+            <div class="big-icon">💊</div>
+            <h2>Time for your medicine</h2>
+            <div id="alertName"></div>
+            <div id="alertNote"></div>
+            <button type="button" class="popup-btn popup-taken" onclick="alertTaken()">✔ I have taken it</button>
+            <button type="button" class="popup-btn popup-snooze" onclick="alertSnooze()">⏰ Remind me in 5 minutes</button>
+            <button type="button" class="popup-btn popup-close" onclick="alertClose()">Close</button>
+        </div>
+    </div>
+
+    <script>
+
+        // Name used to store the reminders inside the browser
+        const STORAGE_KEY = "eldercare_medicines";
+
+        let reminders = [];
+        let snoozes = {};       // reminder id -> time (in milliseconds) to ring again
+        let alertQueue = [];    // ids of reminders waiting to be shown
+        let audioCtx = null;
+
+        // ---------- Helper functions ----------
+
+        function todayString() {
+            const d = new Date();
+            return d.getFullYear() + "-" +
+                String(d.getMonth() + 1).padStart(2, "0") + "-" +
+                String(d.getDate()).padStart(2, "0");
+        }
+
+        function nowMinutes() {
+            const d = new Date();
+            return d.getHours() * 60 + d.getMinutes();
+        }
+
+        function toMinutes(time) {
+            const parts = time.split(":");
+            return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+
+        // Show 08:30 as 8:30 AM
+        function formatTime(time) {
+            const parts = time.split(":");
+            let hour = parseInt(parts[0], 10);
+            const minute = parts[1];
+            const ampm = hour >= 12 ? "PM" : "AM";
+            hour = hour % 12;
+            if (hour === 0) {
+                hour = 12;
+            }
+            return hour + ":" + minute + " " + ampm;
+        }
+
+        // Shows a message under the button. Problems also show as a pop-up.
+        function showMessage(text, isGood) {
+            const box = document.getElementById("message");
+            box.textContent = text;
+            box.className = isGood ? "ok" : "bad";
+            if (!isGood) {
+                alert(text);
+            }
+        }
+
+        function findReminder(id) {
+            for (const r of reminders) {
+                if (r.id === id) {
+                    return r;
+                }
+            }
+            return null;
+        }
+
+        // ---------- Saving and loading ----------
+
+        function loadReminders() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    reminders = JSON.parse(saved);
+                }
+            } catch (error) {
+                reminders = [];
+            }
+            if (!Array.isArray(reminders)) {
+                reminders = [];
+            }
+        }
+
+        function saveReminders() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+                return true;
+            } catch (error) {
+                showMessage("Could not save in this browser.", false);
+                return false;
+            }
+        }
+
+        // ---------- Sound and notifications ----------
+
+        function unlockAudio() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+            } catch (error) {
+                // Sound is not available. The pop-up will still show.
+            }
+        }
+
+        function playBeep() {
+            try {
+                unlockAudio();
+                if (!audioCtx) {
+                    return;
+                }
+                for (let i = 0; i < 3; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = 880;
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    const start = audioCtx.currentTime + i * 0.6;
+                    gain.gain.setValueAtTime(0.3, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
+                    osc.start(start);
+                    osc.stop(start + 0.45);
+                }
+            } catch (error) {
+                // Ignore sound problems
+            }
+        }
+
+        function enableAlerts() {
+
+            unlockAudio();
+            playBeep();
+
+            const box = document.getElementById("alertMessage");
+
+            if (!("Notification" in window)) {
+                box.textContent =
+                    "Sound and pop-up alerts are ON. Browser notifications are not supported here.";
+                box.className = "ok";
+                return;
+            }
+
+            Notification.requestPermission().then(function (result) {
+                if (result === "granted") {
+                    box.textContent = "Alerts are ON. You should have heard a beep.";
+                    box.className = "ok";
+                } else {
+                    box.textContent =
+                        "Sound and pop-up alerts are ON. Browser notifications were not allowed.";
+                    box.className = "ok";
+                }
+            });
+        }
+
+        // ---------- Pop-up when it is time ----------
+
+        function showNextAlert() {
+
+            const overlay = document.getElementById("alertOverlay");
+
+            // Remove reminders that no longer exist
+            while (alertQueue.length > 0 && !findReminder(alertQueue[0])) {
+                alertQueue.shift();
+            }
+
+            if (alertQueue.length === 0) {
+                overlay.style.display = "none";
+                return;
+            }
+
+            const r = findReminder(alertQueue[0]);
+            document.getElementById("alertName").textContent = r.name;
+            document.getElementById("alertNote").textContent = r.note ? r.note : "";
+            overlay.style.display = "flex";
+        }
+
+        function triggerAlert(id) {
+
+            if (alertQueue.includes(id)) {
+                return;
+            }
+
+            const r = findReminder(id);
+            if (!r) {
+                return;
+            }
+
+            alertQueue.push(id);
+            playBeep();
+
+            try {
+                if ("Notification" in window && Notification.permission === "granted") {
+                    new Notification("💊 Medicine Reminder", {
+                        body: "Time for: " + r.name
+                    });
+                }
+            } catch (error) {
+                // Ignore notification problems
+            }
+
+            showNextAlert();
+        }
+
+        function alertTaken() {
+            const id = alertQueue.shift();
+            const r = findReminder(id);
+            if (r) {
+                r.lastTakenDate = todayString();
+                delete snoozes[id];
+                saveReminders();
+            }
+            renderAll();
+            showNextAlert();
+        }
+
+        function alertSnooze() {
+            const id = alertQueue.shift();
+            if (findReminder(id)) {
+                snoozes[id] = Date.now() + 5 * 60 * 1000;
+            }
+            showNextAlert();
+        }
+
+        function alertClose() {
+            alertQueue.shift();
+            showNextAlert();
+        }
+
+        // ---------- Checking the time ----------
+
+        function checkReminders() {
+
+            const today = todayString();
+            const nowMin = nowMinutes();
+            const nowMs = Date.now();
+            let changed = false;
+
+            for (const r of reminders) {
+
+                // Already taken today, nothing to do
+                if (r.lastTakenDate === today) {
+                    delete snoozes[r.id];
+                    continue;
+                }
+
+                let ring = false;
+
+                // Ring when the time arrives (allow up to 5 minutes late,
+                // in case the browser was slow)
+                const diff = nowMin - toMinutes(r.time);
+                if (r.lastAlertDate !== today && diff >= 0 && diff <= 5) {
+                    r.lastAlertDate = today;
+                    changed = true;
+                    ring = true;
+                }
+
+                // Ring again after "Remind me in 5 minutes"
+                if (snoozes[r.id] && nowMs >= snoozes[r.id]) {
+                    delete snoozes[r.id];
+                    ring = true;
+                }
+
+                if (ring) {
+                    triggerAlert(r.id);
+                }
+            }
+
+            if (changed) {
+                saveReminders();
+            }
+
+            renderAll();
+        }
+
+        // ---------- Adding, marking and deleting ----------
+
+        function addReminder() {
+
+            const nameInput = document.getElementById("medName");
+            const timeInput = document.getElementById("medTime");
+            const noteInput = document.getElementById("medNote");
+
+            const name = nameInput.value.trim();
+            const time = timeInput.value;
+            const note = noteInput.value.trim();
+
+            if (name === "") {
+                showMessage("Please type the medicine name.", false);
+                return;
+            }
+
+            if (time === "") {
+                showMessage("Please choose the reminder time. Click the small clock icon in the time box and pick a time.", false);
+                return;
+            }
+
+            const item = {
+                id: Date.now(),
+                name: name,
+                time: time,
+                note: note,
+                lastTakenDate: "",
+                lastAlertDate: ""
+            };
+
+            // If the time has already passed today, wait until tomorrow to ring
+            if (toMinutes(time) < nowMinutes()) {
+                item.lastAlertDate = todayString();
+            }
+
+            reminders.push(item);
+
+            if (!saveReminders()) {
+                reminders.pop();
+                return;
+            }
+
+            nameInput.value = "";
+            timeInput.value = "";
+            noteInput.value = "";
+
+            showMessage("Reminder added.", true);
+            renderAll();
+        }
+
+        function toggleTaken(id) {
+            const r = findReminder(id);
+            if (r) {
+                if (r.lastTakenDate === todayString()) {
+                    r.lastTakenDate = "";
+                } else {
+                    r.lastTakenDate = todayString();
+                }
+                saveReminders();
+            }
+            renderAll();
+        }
+
+        function deleteReminder(id) {
+            reminders = reminders.filter(function (r) {
+                return r.id !== id;
+            });
+            delete snoozes[id];
+            saveReminders();
+            showMessage("Reminder deleted.", true);
+            renderAll();
+            showNextAlert();
+        }
+
+        // ---------- Showing everything on the page ----------
+
+        function renderNext() {
+
+            const box = document.getElementById("nextBox");
+
+            if (reminders.length === 0) {
+                box.textContent = "No reminders yet. Add your first reminder above.";
+                return;
+            }
+
+            const today = todayString();
+            const nowMin = nowMinutes();
+
+            const upcoming = reminders
+                .filter(function (r) {
+                    return r.lastTakenDate !== today && toMinutes(r.time) >= nowMin;
+                })
+                .sort(function (a, b) {
+                    return a.time.localeCompare(b.time);
+                });
+
+            if (upcoming.length > 0) {
+                box.textContent = "⏰ Next reminder: " + upcoming[0].name +
+                    " at " + formatTime(upcoming[0].time) + " (today)";
+                return;
+            }
+
+            const all = reminders.slice().sort(function (a, b) {
+                return a.time.localeCompare(b.time);
+            });
+
+            box.textContent = "No more reminders for today. First reminder tomorrow: " +
+                all[0].name + " at " + formatTime(all[0].time);
+        }
+
+        function renderList() {
+
+            const list = document.getElementById("reminderList");
+            list.innerHTML = "";
+
+            if (reminders.length === 0) {
+                return;
+            }
+
+            const today = todayString();
+            const nowMin = nowMinutes();
+
+            const sorted = reminders.slice().sort(function (a, b) {
+                return a.time.localeCompare(b.time);
+            });
+
+            for (const r of sorted) {
+
+                const isTaken = r.lastTakenDate === today;
+
+                const row = document.createElement("div");
+                row.className = isTaken ? "reminder taken" : "reminder";
+
+                const info = document.createElement("div");
+                info.className = "info";
+
+                const name = document.createElement("div");
+                name.className = "med-name";
+                name.textContent = r.name;
+                info.appendChild(name);
+
+                const time = document.createElement("div");
+                time.className = "med-time";
+                time.textContent = "🕒 " + formatTime(r.time) + " (every day)";
+                info.appendChild(time);
+
+                if (r.note) {
+                    const note = document.createElement("div");
+                    note.className = "med-note";
+                    note.textContent = "📝 " + r.note;
+                    info.appendChild(note);
+                }
+
+                const status = document.createElement("div");
+                if (isTaken) {
+                    status.className = "status taken-text";
+                    status.textContent = "✔ Taken today";
+                } else if (toMinutes(r.time) >= nowMin) {
+                    status.className = "status upcoming";
+                    status.textContent = "⏳ Upcoming today";
+                } else {
+                    status.className = "status passed";
+                    status.textContent = "⚠ Time has passed (not marked as taken)";
+                }
+                info.appendChild(status);
+
+                const buttons = document.createElement("div");
+                buttons.className = "buttons";
+
+                const takenBtn = document.createElement("button");
+                takenBtn.type = "button";
+                takenBtn.className = "taken-btn";
+                takenBtn.textContent = isTaken ? "↩ Undo" : "✔ I took it";
+                takenBtn.onclick = function () {
+                    toggleTaken(r.id);
+                };
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.type = "button";
+                deleteBtn.className = "delete-btn";
+                deleteBtn.textContent = "🗑 Delete";
+                deleteBtn.onclick = function () {
+                    deleteReminder(r.id);
+                };
+
+                buttons.appendChild(takenBtn);
+                buttons.appendChild(deleteBtn);
+
+                row.appendChild(info);
+                row.appendChild(buttons);
+                list.appendChild(row);
+            }
+        }
+
+        function renderAll() {
+            renderNext();
+            renderList();
+        }
+
+        // ---------- Start ----------
+
+        // Any click on the page unlocks the sound
+        document.addEventListener("click", unlockAudio);
+
+        // Pressing Enter in the name box adds the reminder
+        document.getElementById("medName").addEventListener(
+            "keydown",
+            function (event) {
+                if (event.key === "Enter") {
+                    addReminder();
+                }
+            }
+        );
+
+        loadReminders();
+        renderAll();
+
+        // Check the time every 10 seconds
+        setInterval(checkReminders, 10000);
+        checkReminders();
+
+        // If we reach this line, the whole page code is working
+        const statusBar = document.getElementById("scriptStatus");
+        statusBar.textContent = "✔ Page code is working";
+        statusBar.style.background = "#e8f5e9";
+        statusBar.style.color = "#2e7d32";
+
+    </script>
+
+</body>
+</html>

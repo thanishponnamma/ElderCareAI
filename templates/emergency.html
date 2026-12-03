@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Help - ElderCareAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 30px;
+            position: relative;
+        }
+
+        .home-link {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: #1d5f5c;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            background: #144846;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #287c75;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .call-112 {
+            display: block;
+            background: #c62828;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 34px;
+            font-weight: bold;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .call-112:hover {
+            background: #9b1f1f;
+        }
+
+        .notice {
+            background: #fff8e1;
+            border-left: 6px solid #f9a825;
+            padding: 15px;
+            font-size: 19px;
+            line-height: 1.6;
+            border-radius: 8px;
+        }
+
+        .number-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #dddddd;
+            padding: 14px 0;
+            font-size: 21px;
+        }
+
+        .number-row:last-child {
+            border-bottom: none;
+        }
+
+        .call-btn {
+            background: #287c75;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .call-btn:hover {
+            background: #195b55;
+        }
+
+        label {
+            display: block;
+            font-size: 21px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 21px;
+            border: 1px solid #aaaaaa;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .save-btn,
+        .clear-btn {
+            border: none;
+            color: white;
+            font-size: 21px;
+            padding: 14px 26px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 18px;
+            margin-right: 10px;
+        }
+
+        .save-btn {
+            background: #287c75;
+        }
+
+        .save-btn:hover {
+            background: #195b55;
+        }
+
+        .clear-btn {
+            background: #757575;
+        }
+
+        .clear-btn:hover {
+            background: #555555;
+        }
+
+        #message {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .ok {
+            color: #2e7d32;
+        }
+
+        .bad {
+            color: #c62828;
+        }
+
+        #savedContact {
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+        .contact-actions {
+            margin-top: 12px;
+        }
+
+        .contact-actions a {
+            display: inline-block;
+            background: #287c75;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 20px;
+            margin-right: 10px;
+            margin-top: 8px;
+        }
+
+        .contact-actions a:hover {
+            background: #195b55;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                font-size: 22px;
+                padding: 75px 10px 15px 10px;
+            }
+
+            .home-link {
+                top: 20px;
+                transform: none;
+                left: 10px;
+            }
+
+            .call-112 {
+                font-size: 28px;
+            }
+
+            .number-row {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="home-link" href="/">← Home</a>
+        🚨 Emergency Help
+    </header>
+
+    <div class="page">
+
+        <!-- Main emergency button -->
+        <div class="card">
+            <a class="call-112" href="tel:112">📞 Call 112</a>
+            <p>
+                112 is India's emergency number for police, fire and
+                ambulance help.
+            </p>
+            <div class="notice">
+                <b>Please note:</b> This website does <b>not</b> call or
+                contact emergency services by itself. You must press the
+                call button yourself, or ask someone nearby to help you.
+            </div>
+        </div>
+
+        <!-- Other numbers -->
+        <div class="card">
+            <h2>Other Important Numbers</h2>
+
+            <div class="number-row">
+                <span>🚑 Ambulance: <b>108</b></span>
+                <a class="call-btn" href="tel:108">Call</a>
+            </div>
+
+            <div class="number-row">
+                <span>👮 Police: <b>100</b></span>
+                <a class="call-btn" href="tel:100">Call</a>
+            </div>
+
+            <div class="number-row">
+                <span>🚒 Fire: <b>101</b></span>
+                <a class="call-btn" href="tel:101">Call</a>
+            </div>
+
+            <div class="number-row">
+                <span>👴 Senior Citizen Helpline: <b>14567</b></span>
+                <a class="call-btn" href="tel:14567">Call</a>
+            </div>
+        </div>
+
+        <!-- Trusted family contact -->
+        <div class="card">
+            <h2>👨‍👩‍👧 My Trusted Family Contact</h2>
+            <p>Save the name and phone number of someone you trust.</p>
+
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" placeholder="Example: Ramesh (Son)">
+
+            <label for="contactPhone">Phone number</label>
+            <input type="tel" id="contactPhone" placeholder="Example: 9876543210">
+
+            <button class="save-btn" onclick="saveContact()">Save Contact</button>
+            <button class="clear-btn" onclick="clearContact()">Remove Contact</button>
+
+            <div id="message"></div>
+
+            <div id="savedContact"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Name used to store the contact inside the browser
+        const STORAGE_KEY = "eldercare_trusted_contact";
+
+        function showMessage(text, isGood) {
+            const box = document.getElementById("message");
+            box.textContent = text;
+            box.className = isGood ? "ok" : "bad";
+        }
+
+        function saveContact() {
+
+            const name = document.getElementById("contactName").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+
+            if (name === "" || phone === "") {
+                showMessage("Please enter both the name and the phone number.", false);
+                return;
+            }
+
+            // Keep only digits and a leading + sign
+            const cleanPhone = phone.replace(/[^\d+]/g, "");
+            const digitsOnly = cleanPhone.replace(/\D/g, "");
+
+            if (digitsOnly.length < 10 || digitsOnly.length > 13) {
+                showMessage("Please enter a correct phone number (10 digits).", false);
+                return;
+            }
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({ name: name, phone: cleanPhone })
+                );
+            } catch (error) {
+                showMessage("Could not save the contact in this browser.", false);
+                return;
+            }
+
+            showMessage("Contact saved.", true);
+            showContact();
+        }
+
+        function clearContact() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (error) {
+                // Nothing to do
+            }
+            document.getElementById("contactName").value = "";
+            document.getElementById("contactPhone").value = "";
+            showMessage("Contact removed.", true);
+            showContact();
+        }
+
+        function showContact() {
+
+            const box = document.getElementById("savedContact");
+            box.innerHTML = "";
+
+            let contact = null;
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    contact = JSON.parse(saved);
+                }
+            } catch (error) {
+                contact = null;
+            }
+
+            if (!contact) {
+                box.textContent = "No trusted contact saved yet.";
+                return;
+            }
+
+            const title = document.createElement("div");
+            title.textContent = "Saved contact: " + contact.name;
+
+            const number = document.createElement("div");
+            number.textContent = "Phone: " + contact.phone;
+
+            const actions = document.createElement("div");
+            actions.className = "contact-actions";
+
+            const callLink = document.createElement("a");
+            callLink.href = "tel:" + contact.phone;
+            callLink.textContent = "📞 Call " + contact.name;
+
+            const smsLink = document.createElement("a");
+            smsLink.href = "sms:" + contact.phone +
+                "?body=" + encodeURIComponent("I need help. Please call me.");
+            smsLink.textContent = "💬 Send Help Message";
+
+            actions.appendChild(callLink);
+            actions.appendChild(smsLink);
+
+            box.appendChild(title);
+            box.appendChild(number);
+            box.appendChild(actions);
+        }
+
+        // Show the saved contact when the page opens
+        showContact();
+
+    </script>
+
+</body>
+</html>

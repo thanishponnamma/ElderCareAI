@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Activities - ElderCareAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 30px;
+            position: relative;
+        }
+
+        .home-link {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: #1d5f5c;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            background: #144846;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #287c75;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-size: 21px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 21px;
+            border: 1px solid #aaaaaa;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .add-btn {
+            background: #287c75;
+            color: white;
+            border: none;
+            font-size: 22px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .add-btn:hover {
+            background: #195b55;
+        }
+
+        #message {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .ok {
+            color: #2e7d32;
+        }
+
+        .bad {
+            color: #c62828;
+        }
+
+        #counter {
+            font-size: 22px;
+            font-weight: bold;
+            color: #287c75;
+            margin-bottom: 15px;
+        }
+
+        .activity {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .activity.done {
+            background: #e0e0e0;
+        }
+
+        .activity.done .name {
+            text-decoration: line-through;
+            color: #777777;
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .time {
+            font-size: 18px;
+            color: #555555;
+            margin-top: 4px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .done-btn,
+        .delete-btn {
+            border: none;
+            color: white;
+            font-size: 19px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .done-btn {
+            background: #2e7d32;
+        }
+
+        .done-btn:hover {
+            background: #1f5a23;
+        }
+
+        .delete-btn {
+            background: #c62828;
+        }
+
+        .delete-btn:hover {
+            background: #9b1f1f;
+        }
+
+        .empty {
+            font-size: 21px;
+            color: #555555;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                font-size: 22px;
+                padding: 75px 10px 15px 10px;
+            }
+
+            .home-link {
+                top: 20px;
+                transform: none;
+                left: 10px;
+            }
+
+            .activity {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .buttons {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="home-link" href="/">← Home</a>
+        📅 Daily Activities
+    </header>
+
+    <div class="page">
+
+        <!-- Add activity -->
+        <div class="card">
+            <h2>Add a New Activity</h2>
+
+            <label for="activityName">What do you want to do?</label>
+            <input type="text" id="activityName" placeholder="Example: Morning walk">
+
+            <label for="activityTime">Time (optional)</label>
+            <input type="time" id="activityTime">
+
+            <button class="add-btn" onclick="addActivity()">➕ Add Activity</button>
+
+            <div id="message"></div>
+        </div>
+
+        <!-- Activity list -->
+        <div class="card">
+            <h2>My Activities for Today</h2>
+            <div id="counter"></div>
+            <div id="activityList"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Name used to store the activities inside the browser
+        const STORAGE_KEY = "eldercare_activities";
+
+        let activities = [];
+
+        // Load saved activities from the browser
+        function loadActivities() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    activities = JSON.parse(saved);
+                }
+            } catch (error) {
+                activities = [];
+            }
+
+            if (!Array.isArray(activities)) {
+                activities = [];
+            }
+        }
+
+        // Save activities into the browser
+        function saveActivities() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
+                return true;
+            } catch (error) {
+                showMessage("Could not save in this browser.", false);
+                return false;
+            }
+        }
+
+        function showMessage(text, isGood) {
+            const box = document.getElementById("message");
+            box.textContent = text;
+            box.className = isGood ? "ok" : "bad";
+        }
+
+        function addActivity() {
+
+            const nameInput = document.getElementById("activityName");
+            const timeInput = document.getElementById("activityTime");
+
+            const name = nameInput.value.trim();
+            const time = timeInput.value;
+
+            if (name === "") {
+                showMessage("Please type the activity name.", false);
+                return;
+            }
+
+            activities.push({
+                id: Date.now(),
+                name: name,
+                time: time,
+                done: false
+            });
+
+            if (!saveActivities()) {
+                activities.pop();
+                return;
+            }
+
+            nameInput.value = "";
+            timeInput.value = "";
+            showMessage("Activity added.", true);
+            showActivities();
+        }
+
+        function toggleDone(id) {
+            for (const item of activities) {
+                if (item.id === id) {
+                    item.done = !item.done;
+                }
+            }
+            saveActivities();
+            showActivities();
+        }
+
+        function deleteActivity(id) {
+            activities = activities.filter(function (item) {
+                return item.id !== id;
+            });
+            saveActivities();
+            showMessage("Activity deleted.", true);
+            showActivities();
+        }
+
+        // Show 08:30 as 8:30 AM
+        function formatTime(time) {
+            if (!time) {
+                return "";
+            }
+            const parts = time.split(":");
+            let hour = parseInt(parts[0], 10);
+            const minute = parts[1];
+            const ampm = hour >= 12 ? "PM" : "AM";
+            hour = hour % 12;
+            if (hour === 0) {
+                hour = 12;
+            }
+            return hour + ":" + minute + " " + ampm;
+        }
+
+        function showActivities() {
+
+            const list = document.getElementById("activityList");
+            const counter = document.getElementById("counter");
+
+            list.innerHTML = "";
+
+            if (activities.length === 0) {
+                counter.textContent = "";
+                const empty = document.createElement("div");
+                empty.className = "empty";
+                empty.textContent = "No activities yet. Add your first activity above.";
+                list.appendChild(empty);
+                return;
+            }
+
+            const doneCount = activities.filter(function (item) {
+                return item.done;
+            }).length;
+
+            counter.textContent =
+                doneCount + " of " + activities.length + " activities completed";
+
+            // Sort by time. Activities without time go to the end.
+            const sorted = activities.slice().sort(function (a, b) {
+                if (a.time && b.time) {
+                    return a.time.localeCompare(b.time);
+                }
+                if (a.time) {
+                    return -1;
+                }
+                if (b.time) {
+                    return 1;
+                }
+                return a.id - b.id;
+            });
+
+            for (const item of sorted) {
+
+                const row = document.createElement("div");
+                row.className = item.done ? "activity done" : "activity";
+
+                const info = document.createElement("div");
+                info.className = "info";
+
+                const name = document.createElement("div");
+                name.className = "name";
+                name.textContent = item.name;
+                info.appendChild(name);
+
+                if (item.time) {
+                    const time = document.createElement("div");
+                    time.className = "time";
+                    time.textContent = "🕒 " + formatTime(item.time);
+                    info.appendChild(time);
+                }
+
+                const buttons = document.createElement("div");
+                buttons.className = "buttons";
+
+                const doneBtn = document.createElement("button");
+                doneBtn.className = "done-btn";
+                doneBtn.textContent = item.done ? "↩ Undo" : "✔ Done";
+                doneBtn.onclick = function () {
+                    toggleDone(item.id);
+                };
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.className = "delete-btn";
+                deleteBtn.textContent = "🗑 Delete";
+                deleteBtn.onclick = function () {
+                    deleteActivity(item.id);
+                };
+
+                buttons.appendChild(doneBtn);
+                buttons.appendChild(deleteBtn);
+
+                row.appendChild(info);
+                row.appendChild(buttons);
+                list.appendChild(row);
+            }
+        }
+
+        // Pressing Enter in the name box adds the activity
+        document.getElementById("activityName").addEventListener(
+            "keydown",
+            function (event) {
+                if (event.key === "Enter") {
+                    addActivity();
+                }
+            }
+        );
+
+        // Show saved activities when the page opens
+        loadActivities();
+        showActivities();
+
+    </script>
+
+</body>
+</html>

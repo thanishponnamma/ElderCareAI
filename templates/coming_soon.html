@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} - ElderCareAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            text-align: center;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 25px;
+            font-size: 28px;
+        }
+
+        .box {
+            background: white;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px 25px;
+            border-radius: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 70px;
+        }
+
+        h2 {
+            color: #287c75;
+            font-size: 32px;
+        }
+
+        p {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            background: #287c75;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 22px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        a:hover {
+            background: #195b55;
+        }
+
+        @media (max-width: 600px) {
+            .box {
+                margin: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>ElderCareAI</header>
+
+    <div class="box">
+        <div class="icon">{{ icon }}</div>
+        <h2>{{ title }}</h2>
+        <p>This feature is being built. Please check back soon.</p>
+        <a href="/">← Back to Home</a>
+    </div>
+
+</body>
+</html>

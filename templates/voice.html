@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voice Assistant - ElderCareAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        header {
+            background: #287c75;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 30px;
+            position: relative;
+        }
+
+        .home-link {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: #1d5f5c;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            background: #144846;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #287c75;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .support {
+            font-size: 19px;
+            line-height: 1.5;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .support.ok {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+        }
+
+        .support.warn {
+            background: #fff3e0;
+            color: #e65100;
+            border: 2px solid #e65100;
+        }
+
+        .support.bad {
+            background: #ffebee;
+            color: #b71c1c;
+            border: 2px solid #c62828;
+        }
+
+        label {
+            display: block;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            font-size: 22px;
+            border: 1px solid #aaaaaa;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .mic-area {
+            text-align: center;
+            margin: 25px 0 10px;
+        }
+
+        #micIcon {
+            font-size: 90px;
+            display: inline-block;
+        }
+
+        #micIcon.listening {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            color: white;
+            font-size: 22px;
+            padding: 16px 26px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .btn:disabled {
+            background: #9e9e9e !important;
+            cursor: not-allowed;
+        }
+
+        .btn-start {
+            background: #287c75;
+        }
+
+        .btn-send {
+            background: #f57c00;
+        }
+
+        .btn-stop {
+            background: #c62828;
+        }
+
+        .btn-again {
+            background: #6a1b9a;
+        }
+
+        .btn-hear {
+            background: #1976d2;
+        }
+
+        .btn-clear {
+            background: #616161;
+        }
+
+        #status {
+            font-size: 21px;
+            font-weight: bold;
+            text-align: center;
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        #status.info {
+            background: #e3f2fd;
+            color: #0d47a1;
+        }
+
+        #status.ok {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        #status.warn {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        #status.bad {
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+        .talk-box {
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 18px;
+            font-size: 23px;
+            line-height: 1.6;
+            min-height: 56px;
+            white-space: pre-wrap;
+        }
+
+        .talk-title {
+            font-size: 19px;
+            font-weight: bold;
+            color: #287c75;
+            margin-top: 20px;
+            margin-bottom: -10px;
+        }
+
+        .log {
+            height: 420px;
+            overflow-y: auto;
+            background: #f1f8f6;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 18px;
+        }
+
+        .empty {
+            font-size: 21px;
+            color: #666666;
+            padding: 10px;
+        }
+
+        .msg {
+            max-width: 88%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .msg .who {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .msg .body {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .msg.me {
+            background: #cfe8e4;
+            margin-left: auto;
+        }
+
+        .msg.me .who {
+            color: #185956;
+        }
+
+        .msg.bot {
+            background: white;
+            border: 1px solid #cfdad7;
+        }
+
+        .msg.bot .who {
+            color: #287c75;
+        }
+
+        .msg.error {
+            background: #ffebee;
+            border: 1px solid #c62828;
+            color: #b71c1c;
+        }
+
+        .help-list {
+            font-size: 19px;
+            line-height: 1.7;
+            padding-left: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                font-size: 22px;
+                padding: 75px 10px 15px 10px;
+            }
+
+            .home-link {
+                top: 20px;
+                transform: none;
+                left: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .msg {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="home-link" href="/">← Home</a>
+        🎤 Voice Assistant
+    </header>
+
+    <div class="page">
+
+        <div class="card">
+
+            <!-- Shows what this browser can do -->
+            <div id="supportLine" class="support warn">Checking your browser...</div>
+
+            <label for="langSelect">Which language will you speak?</label>
+            <select id="langSelect">
+                <option value="en-IN">English</option>
+                <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+                <option value="ta-IN">தமிழ் (Tamil)</option>
+                <option value="te-IN">తెలుగు (Telugu)</option>
+                <option value="ml-IN">മലയാളം (Malayalam)</option>
+                <option value="mr-IN">मराठी (Marathi)</option>
+                <option value="bn-IN">বাংলা (Bengali)</option>
+                <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+                <option value="pa-Guru-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+                <option value="ur-IN">اردو (Urdu)</option>
+            </select>
+
+            <div class="mic-area">
+                <span id="micIcon">🎤</span>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn btn-start" id="startBtn">🎤 Start</button>
+                <button type="button" class="btn btn-send" id="sendBtn">📤 Send Now</button>
+                <button type="button" class="btn btn-stop" id="stopBtn">⏹ Stop</button>
+                <button type="button" class="btn btn-again" id="againBtn">🔁 Speak Again</button>
+                <button type="button" class="btn btn-hear" id="hearBtn">🔊 Hear Answer Again</button>
+                <button type="button" class="btn btn-clear" id="clearBtn">🗑 Clear Conversation</button>
+            </div>
+
+            <div id="status" class="info">Press Start, then speak clearly.</div>
+
+            <div class="talk-title">What I am hearing now:</div>
+            <div class="talk-box" id="youSaid"></div>
+
+            <div class="talk-title">Our conversation:</div>
+            <div class="log" id="log"></div>
+        </div>
+
+        <div class="card">
+            <h2>Tips</h2>
+            <ul class="help-list">
+                <li>Use <b>Microsoft Edge</b> or <b>Google Chrome</b>. Internet is needed.</li>
+                <li>When the browser asks to use the <b>Microphone</b>, click <b>Allow</b>.</li>
+                <li>Choose your language above, then speak slowly and clearly.</li>
+                <li>Speak one short sentence, then stay quiet for two seconds. The
+                    page sends your words by itself. You can also press
+                    <b>Send Now</b>.</li>
+                <li>Press <b>Speak Again</b> to continue the same conversation. The
+                    AI remembers what you said before.</li>
+                <li>Your conversation is saved in this browser. Press
+                    <b>Clear Conversation</b> to start a new one.</li>
+                <li>If the microphone is blocked, click the lock icon next to the
+                    address at the top, allow <b>Microphone</b>, then press Ctrl + F5.</li>
+                <li>An answer can be read aloud only if a voice for that language
+                    is available on this computer. If not, the answer is still shown
+                    as text. <b>Microsoft Edge</b> usually has the most voices.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script src="/static/js/voice.js?v=4"></script>
+
+</body>
+</html>
