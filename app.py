@@ -19,7 +19,7 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 # Main model first, backup model second
-MODELS = ["gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
 
 # Errors that are temporary, so trying again can work
 TEMPORARY_CODES = [429, 500, 503, 504]
